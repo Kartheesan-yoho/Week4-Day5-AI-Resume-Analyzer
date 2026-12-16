@@ -19,3 +19,5 @@ coverage.xml
 .DS_Store
 Thumbs.db
 .vscode/
+
+task1_output.pdf
