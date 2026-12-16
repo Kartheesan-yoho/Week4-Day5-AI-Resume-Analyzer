@@ -1,0 +1,20 @@
+Vijay Kumar
+Cloud Engineer
+
+PROFESSIONAL SUMMARY
+Cloud engineer with 2 years of experience in cloud infrastructure.
+
+SKILLS
+AWS, Linux, Docker, Kubernetes, Python, Networking
+
+EXPERIENCE
+Cloud Engineer at Cloud Systems
+August 2024 - Present
+Assisted with cloud infrastructure management.
+Monitored application deployments and services.
+
+EDUCATION
+B.Tech Information Technology, 2024
+
+PROJECTS
+Cloud-Based Application Deployment.

@@ -1,0 +1,20 @@
+Karthik S
+Python Developer
+
+PROFESSIONAL SUMMARY
+Python developer with 5 years of experience in backend development.
+
+SKILLS
+Python, Django, Flask, REST API, PostgreSQL, Docker, Git
+
+EXPERIENCE
+Senior Python Developer at Software Hub
+February 2021 - Present
+Developed backend services and REST APIs.
+Optimized database queries and application performance.
+
+EDUCATION
+B.E Information Technology, 2020
+
+PROJECTS
+Inventory Management Application.

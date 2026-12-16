@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,20 @@
+Anitha R
+Java Developer
+
+PROFESSIONAL SUMMARY
+Java developer with 3 years of experience in application development.
+
+SKILLS
+Java, Spring Boot, MySQL, Hibernate, REST API, Git
+
+EXPERIENCE
+Java Developer at Enterprise Technologies
+April 2023 - Present
+Developed enterprise applications using Spring Boot.
+Integrated REST APIs and maintained MySQL databases.
+
+EDUCATION
+B.E Computer Science, 2022
+
+PROJECTS
+Online Banking Management System.
