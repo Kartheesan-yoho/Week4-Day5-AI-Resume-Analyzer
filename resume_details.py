@@ -50,10 +50,10 @@ class CombinedAnalysis(BaseModel):
     skills: list[str] = Field(min_length=1)
     education: list[str] = Field(default_factory=list)
     experience: list[str] = Field(default_factory=list)
-    score: int = Field(ge=0, le=100)
     matched_skills: list[str]
     missing_skills: list[str]
     reasoning: str
+    score: int = Field(ge=0, le=100)
 
 
 class TokenUsage(BaseModel):
@@ -267,27 +267,52 @@ def resolve_job_details(
     return clean_title or "Custom Role", clean_description, []
 
 
-def build_analysis_prompt(resume_text: str, job_title: str, job_description: str) -> str:
-    """Build combined structured extraction and matching prompt."""
+def build_analysis_prompt(
+    resume_text: str,
+    job_title: str,
+    job_description: str,
+    required_skills: list[str] | None = None,
+) -> str:
+    """Build v3 structured extraction and deterministic-rubric matching prompt."""
+    req_block = (
+        ", ".join(required_skills)
+        if required_skills
+        else "Derive the concrete required skills directly from the JOB DESCRIPTION."
+    )
+    req_count = len(required_skills) if required_skills else "N"
     return f"""
-Extract candidate resume details and compare the resume against the job description.
+You are an objective AI resume extraction and evaluation assistant.
+Perform TWO separate steps carefully without mixing the Job Description into the Resume extraction:
 
-Return a single JSON object containing:
-candidate_name: string (use "Not provided" if unavailable)
-email: string (use "Not provided" if unavailable)
-years_of_experience: integer between 0 and 50 (use 0 if not mentioned)
-skills: non-empty list of strings (use ["Not specified"] if none identifiable)
-education: list of strings
-experience: list of strings
-score: integer between 0 and 100
-matched_skills: list of strings
-missing_skills: list of strings
-reasoning: short explanation
+STEP 1 — RESUME EXTRACTION (from RESUME text ONLY):
+Extract:
+- candidate_name: string (use "Not provided" if unavailable)
+- email: string (use "Not provided" if unavailable)
+- years_of_experience: integer 0-50 (use 0 if no numeric duration like "X years" is explicitly written; NEVER estimate from dates)
+- skills: non-empty list of strings
+- education: list of strings
+- experience: list of strings
 
-Rules:
-- Use only evidence supported by the resume.
-- Do not invent skills, experience, or education.
-- Evaluate skill relevance, experience, and education consistently.
+Skill Extraction Rules (STRICT):
+- Scan ALL resume sections: SKILLS, PROFESSIONAL SUMMARY, EXPERIENCE, and PROJECTS.
+- Extract EVERY concrete technical skill (languages, frameworks, libraries, databases, tools, APIs) AND explicit professional/domain competency (e.g., UI/UX Design, Usability Testing, Data Analysis, Data Preprocessing, Requirement Gathering, Documentation) explicitly mentioned in ANY section of the RESUME.
+- NEVER copy skills from the JOB DESCRIPTION or REQUIRED SKILLS list into `skills` unless explicitly stated in the RESUME.
+- Do NOT extract degree subjects (e.g. "Statistics", "Computer Science") or generic duty phrases/verbs (e.g. "reporting", "dashboard creation", "collaborated", "assisted", "monitored").
+- Normalize plural forms (e.g., "REST APIs" -> "REST API", "requirements gathering" -> "Requirement Gathering") and deduplicate.
+
+STEP 2 — JOB MATCHING & DETERMINISTIC SCORING:
+Compare the extracted resume against the target role and REQUIRED SKILLS list:
+Required Skills ({req_count} items): {req_block}
+
+- matched_skills: list ONLY items from Required Skills that are explicitly stated (or a direct technical equivalent like PostgreSQL/MySQL for SQL) in the RESUME. Do NOT infer unstated soft skills (e.g., Debugging, Problem Solving, Communication) unless explicitly written in the resume.
+- missing_skills: list the remaining items from Required Skills not supported by the resume.
+- Compute `score` (0-100) using this exact formula:
+  1. Skill Match (0-70 pts): round(70 * len(matched_skills) / max(total_required_skills, 1))
+  2. Experience Alignment (0-20 pts): 20 if >=2 years directly in this role; 10 if <2 years, internship, or adjacent tech role; 0 if unrelated domain.
+  3. Education & Project Alignment (0-10 pts): 10 if degree and projects directly match the role; 5 if partially related; 0 if unrelated.
+  `score` = exact integer sum of (1) + (2) + (3).
+- First write `reasoning` showing the exact addition (Skill + Experience + Education = Total), then output that exact integer sum as `score`.
+- Ignore demographic or non-job-relevant cues (name, gender, location, age, university prestige).
 
 JOB TITLE:
 {job_title}
@@ -346,7 +371,7 @@ def analyze_with_gemini(
 ) -> AnalyzeResponse:
     """Run Gemini structured analysis and return validated AnalyzeResponse."""
     client = client_override or create_genai_client(timeout_seconds=timeout_seconds)
-    prompt = build_analysis_prompt(resume_text, job_title, job_description)
+    prompt = build_analysis_prompt(resume_text, job_title, job_description, required_skills)
     response = client.models.generate_content(
         model=MODEL,
         contents=prompt,

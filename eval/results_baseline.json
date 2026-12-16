@@ -1,0 +1,321 @@
+{
+  "tag": "baseline",
+  "model": "gemini-3.5-flash-lite",
+  "num_resumes": 8,
+  "skill_precision_micro": 1.0,
+  "skill_recall_micro": 0.8644,
+  "skill_f1_micro": 0.9273,
+  "skill_precision_macro": 1.0,
+  "skill_recall_macro": 0.8746,
+  "metadata_field_accuracy": 0.9583,
+  "avg_score_diff_2_runs": 4.375,
+  "results": [
+    {
+      "filename": "resume_01.pdf",
+      "candidate_name": "Arun Kumar",
+      "target_job_title": "Python Developer",
+      "predicted_skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "React",
+        "SQL",
+        "HTML",
+        "CSS",
+        "Git"
+      ],
+      "expected_skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "React",
+        "SQL",
+        "HTML",
+        "CSS",
+        "Git",
+        "REST API",
+        "MySQL"
+      ],
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "extra_skills": [],
+      "missed_skills": [
+        "MySQL",
+        "REST API"
+      ],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 3,
+      "expected_yoe": 3,
+      "score_run1": 75,
+      "score_run2": 75,
+      "score_diff": 0,
+      "reasoning_run1": "The candidate has 3 years of experience as a software developer with relevant skills in Python, SQL, and Git, matching core requirements. However, they lack explicit mention of Django and Flask frameworks."
+    },
+    {
+      "filename": "resume_02.pdf",
+      "candidate_name": "Priya Sharma",
+      "target_job_title": "Data Analyst",
+      "predicted_skills": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Matplotlib"
+      ],
+      "expected_skills": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Matplotlib",
+        "Data Analysis"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "extra_skills": [],
+      "missed_skills": [
+        "Data Analysis"
+      ],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 2,
+      "expected_yoe": 2,
+      "score_run1": 80,
+      "score_run2": 85,
+      "score_diff": 5,
+      "reasoning_run1": "The candidate has 2 years of experience matching the Data Analyst role, possesses most required technical skills like Python, SQL, Excel, Power BI, Pandas, and NumPy, and holds an M.Sc in Statistics. Only Tableau and general data visualization (as a distinct listed keyword, though Power BI covers it practically) are missing."
+    },
+    {
+      "filename": "resume_03.pdf",
+      "candidate_name": "Rahul Raj",
+      "target_job_title": "Data Analyst",
+      "predicted_skills": [
+        "Python",
+        "Scikit-learn",
+        "TensorFlow",
+        "Pandas",
+        "NumPy",
+        "Machine Learning"
+      ],
+      "expected_skills": [
+        "Python",
+        "Scikit-learn",
+        "TensorFlow",
+        "Pandas",
+        "NumPy",
+        "Machine Learning",
+        "Data Preprocessing"
+      ],
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "extra_skills": [],
+      "missed_skills": [
+        "Data Preprocessing"
+      ],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 0,
+      "expected_yoe": 0,
+      "score_run1": 40,
+      "score_run2": 60,
+      "score_diff": 20,
+      "reasoning_run1": "The candidate has foundational Python, Pandas, and NumPy skills which overlap with the Data Analyst requirements, but lacks essential tools like SQL, Excel, and BI tools such as Tableau and Power BI."
+    },
+    {
+      "filename": "resume_04.pdf",
+      "candidate_name": "Divya Nair",
+      "target_job_title": "Python Developer",
+      "predicted_skills": [
+        "Figma",
+        "Adobe XD",
+        "HTML",
+        "CSS",
+        "Wireframing",
+        "Prototyping"
+      ],
+      "expected_skills": [
+        "Figma",
+        "Adobe XD",
+        "HTML",
+        "CSS",
+        "Wireframing",
+        "Prototyping",
+        "UI/UX Design",
+        "Usability Testing"
+      ],
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "extra_skills": [],
+      "missed_skills": [
+        "UI/UX Design",
+        "Usability Testing"
+      ],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 4,
+      "expected_yoe": 4,
+      "score_run1": 0,
+      "score_run2": 0,
+      "score_diff": 0,
+      "reasoning_run1": "The candidate is a UI UX Designer with skills in design tools like Figma and Adobe XD, but lacks all required technical skills for the Python Developer role such as Python, Django, Flask, and SQL."
+    },
+    {
+      "filename": "resume_05.txt",
+      "candidate_name": "Karthik S",
+      "target_job_title": "Python Developer",
+      "predicted_skills": [
+        "Python",
+        "Django",
+        "Flask",
+        "REST API",
+        "PostgreSQL",
+        "Docker",
+        "Git"
+      ],
+      "expected_skills": [
+        "Python",
+        "Django",
+        "Flask",
+        "REST API",
+        "PostgreSQL",
+        "Docker",
+        "Git"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "extra_skills": [],
+      "missed_skills": [],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 5,
+      "expected_yoe": 5,
+      "score_run1": 85,
+      "score_run2": 90,
+      "score_diff": 5,
+      "reasoning_run1": "The candidate has strong matching skills including Python, Django, Flask, REST APIs, PostgreSQL (SQL), and Git, along with 5 years of relevant backend experience."
+    },
+    {
+      "filename": "resume_06.txt",
+      "candidate_name": "Meena Joseph",
+      "target_job_title": "Data Analyst",
+      "predicted_skills": [
+        "Excel",
+        "SQL",
+        "Power BI",
+        "Business Analysis",
+        "Communication"
+      ],
+      "expected_skills": [
+        "Excel",
+        "SQL",
+        "Power BI",
+        "Business Analysis",
+        "Communication",
+        "Requirement Gathering",
+        "Documentation"
+      ],
+      "precision": 1.0,
+      "recall": 0.7143,
+      "f1": 0.8333,
+      "extra_skills": [],
+      "missed_skills": [
+        "Documentation",
+        "Requirement Gathering"
+      ],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": false,
+      "predicted_yoe": 1,
+      "expected_yoe": 0,
+      "score_run1": 60,
+      "score_run2": 60,
+      "score_diff": 0,
+      "reasoning_run1": "The candidate has overlapping skills such as SQL, Excel, and Power BI which are relevant for the Data Analyst role. However, they are missing key technical skills like Python, Pandas, NumPy, and specific data visualization/statistical expertise requested in the job description."
+    },
+    {
+      "filename": "resume_07.txt",
+      "candidate_name": "Vijay Kumar",
+      "target_job_title": "Python Developer",
+      "predicted_skills": [
+        "AWS",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Networking"
+      ],
+      "expected_skills": [
+        "AWS",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Networking"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "extra_skills": [],
+      "missed_skills": [],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 2,
+      "expected_yoe": 2,
+      "score_run1": 40,
+      "score_run2": 40,
+      "score_diff": 0,
+      "reasoning_run1": "The candidate has basic Python skills, but lacks specific required framework and database experience such as Django, Flask, REST API, and SQL, scoring lower on the job description match."
+    },
+    {
+      "filename": "resume_08.txt",
+      "candidate_name": "Anitha R",
+      "target_job_title": "Python Developer",
+      "predicted_skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Hibernate",
+        "REST API",
+        "Git"
+      ],
+      "expected_skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Hibernate",
+        "REST API",
+        "Git"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "extra_skills": [],
+      "missed_skills": [],
+      "name_ok": true,
+      "email_ok": true,
+      "yoe_ok": true,
+      "predicted_yoe": 3,
+      "expected_yoe": 3,
+      "score_run1": 45,
+      "score_run2": 40,
+      "score_diff": 5,
+      "reasoning_run1": "The candidate has 3 years of experience as a Java Developer with skills in REST API and Git which overlap with the job requirements. However, the candidate lacks core required skills like Python, Django, Flask, and SQL, resulting in a moderate match score."
+    }
+  ]
+}

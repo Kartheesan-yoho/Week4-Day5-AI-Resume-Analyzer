@@ -1,0 +1,133 @@
+[
+  {
+    "filename": "resume_01.pdf",
+    "candidate_name": "Arun Kumar",
+    "email": "arun@example.com",
+    "years_of_experience": 3,
+    "target_job_title": "Python Developer",
+    "expected_skills": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "React",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Git",
+      "REST API",
+      "MySQL"
+    ]
+  },
+  {
+    "filename": "resume_02.pdf",
+    "candidate_name": "Priya Sharma",
+    "email": "priya@example.com",
+    "years_of_experience": 2,
+    "target_job_title": "Data Analyst",
+    "expected_skills": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Matplotlib",
+      "Data Analysis"
+    ]
+  },
+  {
+    "filename": "resume_03.pdf",
+    "candidate_name": "Rahul Raj",
+    "email": "Not provided",
+    "years_of_experience": 0,
+    "target_job_title": "Data Analyst",
+    "expected_skills": [
+      "Python",
+      "Scikit-learn",
+      "TensorFlow",
+      "Pandas",
+      "NumPy",
+      "Machine Learning",
+      "Data Preprocessing"
+    ]
+  },
+  {
+    "filename": "resume_04.pdf",
+    "candidate_name": "Divya Nair",
+    "email": "Not provided",
+    "years_of_experience": 4,
+    "target_job_title": "Python Developer",
+    "expected_skills": [
+      "Figma",
+      "Adobe XD",
+      "HTML",
+      "CSS",
+      "Wireframing",
+      "Prototyping",
+      "UI/UX Design",
+      "Usability Testing"
+    ]
+  },
+  {
+    "filename": "resume_05.txt",
+    "candidate_name": "Karthik S",
+    "email": "Not provided",
+    "years_of_experience": 5,
+    "target_job_title": "Python Developer",
+    "expected_skills": [
+      "Python",
+      "Django",
+      "Flask",
+      "REST API",
+      "PostgreSQL",
+      "Docker",
+      "Git"
+    ]
+  },
+  {
+    "filename": "resume_06.txt",
+    "candidate_name": "Meena Joseph",
+    "email": "Not provided",
+    "years_of_experience": 0,
+    "target_job_title": "Data Analyst",
+    "expected_skills": [
+      "Excel",
+      "SQL",
+      "Power BI",
+      "Business Analysis",
+      "Communication",
+      "Requirement Gathering",
+      "Documentation"
+    ]
+  },
+  {
+    "filename": "resume_07.txt",
+    "candidate_name": "Vijay Kumar",
+    "email": "Not provided",
+    "years_of_experience": 2,
+    "target_job_title": "Python Developer",
+    "expected_skills": [
+      "AWS",
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Python",
+      "Networking"
+    ]
+  },
+  {
+    "filename": "resume_08.txt",
+    "candidate_name": "Anitha R",
+    "email": "Not provided",
+    "years_of_experience": 3,
+    "target_job_title": "Python Developer",
+    "expected_skills": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Hibernate",
+      "REST API",
+      "Git"
+    ]
+  }
+]
